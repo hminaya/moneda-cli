@@ -51,6 +51,7 @@ function convertSymbolToId(symbol) {
     case 'LTC': return 'litecoin';
     case 'DASH': return 'dash';
     case 'XMR': return 'monero';
+    case 'XNO': return 'nano';
     case 'ADA': return 'cardano';
     case 'XLM': return 'stellar';
     case 'MIOTA': return 'iota';
