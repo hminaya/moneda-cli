@@ -39,6 +39,7 @@ function convertSymbolToId(symbol) {
     case 'LTC': return 'XLTCZUSD';
     case 'DASH': return 'DASHUSD';
     case 'XMR': return 'XXMRZUSD';
+    case 'XNO': return 'NANOUSD';
     default: return symbol;
   }
 }

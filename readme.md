@@ -57,6 +57,9 @@ moneda -h
 - [x] Dash (DASH)
 - [x] Monero (XMR)
 
+**Also supported via Kraken and CoinGecko:**
+- [x] Nano (XNO)
+
 **Also supported via CoinGecko:**
 - [x] Cardano (ADA)
 - [x] Stellar (XLM)

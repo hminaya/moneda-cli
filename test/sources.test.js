@@ -30,6 +30,27 @@ describe('kraken source', () => {
     assert.equal(coin.currentPrice, '0.5234');
   });
 
+  it('asks for the NANOUSD pair for XNO', async () => {
+    globalThis.fetch = mock.fn(async () => ({
+      json: async () => ({
+        error: [],
+        result: {
+          'NANOUSD': {
+            c: ['0.2107', '35'],
+            h: ['0.2200', '0.2250'],
+            l: ['0.2050', '0.2000']
+          }
+        }
+      })
+    }));
+
+    const { getDataByCoin } = await import('../libs/sources/kraken.js');
+    const coin = await getDataByCoin('XNO');
+    assert.match(globalThis.fetch.mock.calls[0].arguments[0], /pair=NANOUSD$/);
+    assert.equal(coin.error, '');
+    assert.equal(coin.currentPrice, '0.2107');
+  });
+
   it('handles API errors', async () => {
     globalThis.fetch = mock.fn(async () => ({
       json: async () => ({
@@ -104,6 +125,20 @@ describe('coingecko source', () => {
     assert.equal(coin.error, '');
     assert.equal(coin.currentPrice, '50,000.5678');
     assert.equal(coin.convertedPrice, null);
+  });
+
+  it('maps XNO to the nano id', async () => {
+    globalThis.fetch = mock.fn(async () => ({
+      json: async () => ({
+        nano: { usd: 0.2107 }
+      })
+    }));
+
+    const { getDataByCoin } = await import('../libs/sources/coingecko.js');
+    const coin = await getDataByCoin('XNO', 'USD');
+    assert.match(globalThis.fetch.mock.calls[0].arguments[0], /ids=nano&/);
+    assert.equal(coin.error, '');
+    assert.equal(coin.currentPrice, '0.2107');
   });
 
   it('parses a response with currency conversion', async () => {
